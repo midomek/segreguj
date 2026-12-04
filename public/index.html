@@ -5,54 +5,79 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Segreguj — which bin does it go in?</title>
 <meta name="description" content="Point your phone at a piece of waste and get the right Polish bin, with the traps explained. Runs on your device; photos never leave it.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='6' width='5' height='20' rx='2' fill='%232f6fdb'/%3E%3Crect x='8' y='6' width='5' height='20' rx='2' fill='%231f9d55'/%3E%3Crect x='14' y='6' width='5' height='20' rx='2' fill='%23e0b100'/%3E%3Crect x='20' y='6' width='5' height='20' rx='2' fill='%238a5a2b'/%3E%3Crect x='26' y='6' width='4' height='20' rx='2' fill='%234b5563'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="top">
   <div class="wrap bar">
-    <div class="logo"><span class="dots"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i><i class="b5"></i></span>Segreguj</div>
-    <div class="right"><button id="lang" class="pill" aria-label="Change language">PL</button></div>
+    <a class="logo" href="#"><span class="dots"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i><i class="b5"></i></span>Segreguj</a>
+    <nav class="nav"><a href="#how" data-t="navHow">How it works</a><a href="#bins-sec" data-t="navBins">Bins</a><a href="#traps-sec" data-t="navTraps">Traps</a><a href="#accuracy" data-t="navAcc">Accuracy</a></nav>
+    <button id="lang" class="pill" aria-label="Change language">PL</button>
   </div>
 </header>
 
-<main class="wrap">
-  <section class="hero">
-    <h1 data-t="h1">Which bin does it go in?</h1>
-    <p class="lead" data-t="lead">Take a photo of the item or type its name. You get the right bin under Poland's five-bin system, plus the traps that ruin recycling. It runs on your phone: photos never leave it.</p>
-    <div class="actions">
-      <label class="btn big cam"><input id="photo" type="file" accept="image/*" capture="environment" hidden><span data-t="photo">📷 Take or choose a photo</span></label>
-      <div class="search"><input id="q" type="search" autocomplete="off" data-tp="search" placeholder="…or type: receipt, milk carton, glass, battery"></div>
+<main>
+  <section class="hero wrap">
+    <div class="hero-copy">
+      <p class="eyebrow" data-t="eyebrow">Polish waste sorting, in your pocket</p>
+      <h1 data-t="h1">Which bin does it go in?</h1>
+      <p class="lead" data-t="lead">Take a photo of the item or type its name. You get the right bin under Poland's five-bin system, plus the traps that ruin recycling.</p>
+      <div class="actions">
+        <label class="btn cam" id="drop"><input id="photo" type="file" accept="image/*" capture="environment" hidden>
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M9 3 7.2 5H4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3.2L15 3H9Zm3 5a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/></svg>
+          <span data-t="photo">Take or choose a photo</span></label>
+        <div class="search"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M10 3a7 7 0 0 1 5.6 11.2l4.6 4.6-1.4 1.4-4.6-4.6A7 7 0 1 1 10 3Zm0 2a5 5 0 1 0 0 10 5 5 0 0 0 0-10Z"/></svg>
+          <input id="q" type="search" autocomplete="off" data-tp="search" placeholder="…or type: receipt, milk carton, glass, battery"></div>
+      </div>
+      <div class="try"><span data-t="try">No rubbish at hand? Try one:</span><div id="examples" class="examples"></div></div>
+      <ul class="chips"><li data-t="chip1">🔒 Photos never leave your phone</li><li data-t="chip2">⚡ Works offline after the first run</li><li data-t="chip3">🇵🇱 Follows the national JSSO rules</li></ul>
     </div>
-    <div id="status" class="status" hidden></div>
+    <div class="hero-art" id="heroBins" aria-hidden="true"></div>
   </section>
 
-  <section id="result" class="result" hidden></section>
-  <section id="searchres" class="grid" hidden></section>
+  <div class="wrap">
+    <div id="status" class="status" hidden></div>
+    <section id="result" class="result" hidden></section>
+    <section id="searchres" class="grid" hidden></section>
+  </div>
 
-  <section>
+  <section id="how" class="band">
+    <div class="wrap">
+      <h2 data-t="howT">How it works</h2>
+      <div class="steps">
+        <div class="step"><span class="num">1</span><h3 data-t="s1h">Photo or name</h3><p data-t="s1p">Snap the item, or type what it is. Polish and English names both work.</p></div>
+        <div class="step"><span class="num">2</span><h3 data-t="s2h">AI on your phone</h3><p data-t="s2p">A small image model runs inside the browser. It reads the material and names the most likely item.</p></div>
+        <div class="step"><span class="num">3</span><h3 data-t="s3h">The bin, and the catch</h3><p data-t="s3p">You get the bin under the national rules, why, and a warning if it is a known trap or your municipality may differ.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="bins-sec" class="wrap">
     <h2 data-t="bins">The bins (and where the rest goes)</h2>
     <div id="bins" class="bins"></div>
   </section>
 
-  <section>
+  <section id="traps-sec" class="wrap">
     <h2 data-t="traps">Items people get wrong</h2>
-    <p class="muted" data-t="trapsLead">These look recyclable but contaminate the bin, or go to a bin people don't expect.</p>
+    <p class="muted sub" data-t="trapsLead">These look recyclable but contaminate the bin, or go to a bin people don't expect.</p>
     <div id="traps" class="grid"></div>
   </section>
 
-  <section id="accuracy">
+  <section id="accuracy" class="wrap">
     <h2 data-t="acc">How well does it work?</h2>
     <div id="metrics" class="metrics"></div>
-    <p class="muted small" data-t="accNote">Measured on 758 photos the model never saw (TrashNet test split, MIT licence): single objects on plain backgrounds, mapped to 4 bins. Real-life photos are harder. Bio and special items are recognised from descriptions, not measured on photos yet.</p>
-    <details><summary data-t="cm">Where it makes mistakes</summary><div id="cm"></div></details>
+    <div id="compare" class="compare"></div>
+    <p class="muted small" id="accNote"></p>
+    <details><summary data-t="cm">Where it makes mistakes</summary><div id="cm" class="cm"></div></details>
   </section>
 </main>
 
 <footer class="wrap foot">
-  <span data-t="foot">Rules: Jednolity System Segregacji Odpadów (Polish regulation of 29.12.2016). Some details vary by municipality — the app says when. Model: CLIP ViT-B/32, run in the browser with Transformers.js.</span>
-  <span><a href="https://github.com/midomek/segreguj" target="_blank" rel="noopener">source</a></span>
+  <span data-t="foot">Rules: Jednolity System Segregacji Odpadów (Polish regulation of 29.12.2016). Some details vary by municipality — the app says when.</span>
+  <span><a href="https://github.com/midomek/segreguj" target="_blank" rel="noopener">GitHub</a></span>
 </footer>
 
 <script type="module" src="app.js"></script>
