@@ -4,7 +4,7 @@ Take a photo of a piece of waste (or type its name) and get the right bin under 
 
 It runs entirely in the browser. The image model (CLIP ViT-B/32, 8-bit, about 15 MB) is downloaded once and cached; **photos never leave the phone**. No account, no server, no tracking.
 
-**Live:** _GitHub Pages link here_  ·  Arbiter Hacks V1, track "Rethinking Waste"
+**Live:** https://midomek.github.io/segreguj/  ·  Arbiter Hacks V1, track "Rethinking Waste"
 
 ## Why
 
