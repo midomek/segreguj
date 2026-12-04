@@ -1,0 +1,4 @@
+node_modules/
+eval/node_modules/
+eval/embeddings.json
+*.log

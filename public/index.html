@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Segreguj — which bin does it go in?</title>
+<meta name="description" content="Point your phone at a piece of waste and get the right Polish bin, with the traps explained. Runs on your device; photos never leave it.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap bar">
+    <div class="logo"><span class="dots"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i><i class="b5"></i></span>Segreguj</div>
+    <div class="right"><button id="lang" class="pill" aria-label="Change language">PL</button></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1 data-t="h1">Which bin does it go in?</h1>
+    <p class="lead" data-t="lead">Take a photo of the item or type its name. You get the right bin under Poland's five-bin system, plus the traps that ruin recycling. It runs on your phone: photos never leave it.</p>
+    <div class="actions">
+      <label class="btn big cam"><input id="photo" type="file" accept="image/*" capture="environment" hidden><span data-t="photo">📷 Take or choose a photo</span></label>
+      <div class="search"><input id="q" type="search" autocomplete="off" data-tp="search" placeholder="…or type: receipt, milk carton, glass, battery"></div>
+    </div>
+    <div id="status" class="status" hidden></div>
+  </section>
+
+  <section id="result" class="result" hidden></section>
+  <section id="searchres" class="grid" hidden></section>
+
+  <section>
+    <h2 data-t="bins">The bins (and where the rest goes)</h2>
+    <div id="bins" class="bins"></div>
+  </section>
+
+  <section>
+    <h2 data-t="traps">Items people get wrong</h2>
+    <p class="muted" data-t="trapsLead">These look recyclable but contaminate the bin, or go to a bin people don't expect.</p>
+    <div id="traps" class="grid"></div>
+  </section>
+
+  <section id="accuracy">
+    <h2 data-t="acc">How well does it work?</h2>
+    <div id="metrics" class="metrics"></div>
+    <p class="muted small" data-t="accNote">Measured on 758 photos the model never saw (TrashNet test split, MIT licence): single objects on plain backgrounds, mapped to 4 bins. Real-life photos are harder. Bio and special items are recognised from descriptions, not measured on photos yet.</p>
+    <details><summary data-t="cm">Where it makes mistakes</summary><div id="cm"></div></details>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <span data-t="foot">Rules: Jednolity System Segregacji Odpadów (Polish regulation of 29.12.2016). Some details vary by municipality — the app says when. Model: CLIP ViT-B/32, run in the browser with Transformers.js.</span>
+  <span><a href="https://github.com/midomek/segreguj" target="_blank" rel="noopener">source</a></span>
+</footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
