@@ -10,7 +10,7 @@ const FEAT = {
   s1_q8: { model: 'Xenova/mobileclip_s1', dtype: 'q8', kind: 'clip', mb: 22 },
   dino_q8: { model: 'onnx-community/dinov2-small', dtype: 'q8', kind: 'dino', mb: 24 },
 };
-let lang = (() => { try { const s = localStorage.getItem('lang'); if (s) return s; } catch {} return (navigator.language || '').toLowerCase().startsWith('pl') ? 'pl' : 'en'; })();
+let lang = (() => { const q = new URLSearchParams(location.search).get('lang'); if (q === 'en' || q === 'pl') return q; try { const s = localStorage.getItem('lang'); if (s) return s; } catch {} return (navigator.language || '').toLowerCase().startsWith('pl') ? 'pl' : 'en'; })();
 
 const T = {
   en: { navHow: 'How it works', navBins: 'Bins', navTraps: 'Traps', navAcc: 'Accuracy', eyebrow: 'Polish waste sorting, in your pocket',
