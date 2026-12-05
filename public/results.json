@@ -5,51 +5,43 @@
   "seed": 42
  },
  "shipped": {
-  "name": "CLIP ViT-B/32 + probe",
+  "name": "DINOv2-small + probe",
   "n": 758,
-  "accuracy": 0.899736147757256,
-  "contamination": 0.09103641456582633,
+  "accuracy": 0.9445910290237467,
+  "contamination": 0.04113475177304964,
   "recall": {
-   "paper": 0.9498327759197325,
-   "glass": 0.7266666666666667,
-   "yellow": 0.9552238805970149,
-   "mixed": 0.8048780487804879
+   "paper": 0.9698996655518395,
+   "glass": 0.9266666666666666,
+   "yellow": 0.9216417910447762,
+   "mixed": 0.975609756097561
   },
   "confusion": {
    "paper": {
-    "paper": 284,
+    "paper": 290,
     "glass": 0,
-    "yellow": 9,
-    "mixed": 6,
-    "bio": 0,
-    "special": 0
+    "yellow": 4,
+    "mixed": 5
    },
    "glass": {
     "paper": 0,
-    "glass": 109,
-    "yellow": 41,
-    "mixed": 0,
-    "bio": 0,
-    "special": 0
+    "glass": 139,
+    "yellow": 11,
+    "mixed": 0
    },
    "yellow": {
-    "paper": 2,
-    "glass": 5,
-    "yellow": 256,
-    "mixed": 5,
-    "bio": 0,
-    "special": 0
+    "paper": 3,
+    "glass": 10,
+    "yellow": 247,
+    "mixed": 8
    },
    "mixed": {
-    "paper": 4,
+    "paper": 0,
     "glass": 0,
-    "yellow": 4,
-    "mixed": 33,
-    "bio": 0,
-    "special": 0
+    "yellow": 1,
+    "mixed": 40
    }
   },
-  "mb": 88
+  "mb": 47
  },
  "compare": [
   {
@@ -61,10 +53,17 @@
   },
   {
    "name": {
-    "en": "CLIP ViT-B/32 + trained probe",
-    "pl": "CLIP ViT-B/32 + douczony klasyfikator"
+    "en": "CLIP ViT-B/32 + trained probe (88 MB)",
+    "pl": "CLIP ViT-B/32 + douczony klasyfikator (88 MB)"
    },
-   "accuracy": 0.899736147757256,
+   "accuracy": 0.899736147757256
+  },
+  {
+   "name": {
+    "en": "DINOv2-small + trained probe (24 MB) — used now",
+    "pl": "DINOv2-small + douczony klasyfikator (24 MB) — używany teraz"
+   },
+   "accuracy": 0.9445910290237467,
    "shipped": true
   }
  ]

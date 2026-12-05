@@ -6,7 +6,7 @@ const $ = (s) => document.querySelector(s);
 const FEAT = {
   b32_q8: { model: 'Xenova/clip-vit-base-patch32', dtype: 'q8', kind: 'clip', mb: 88 },
   s0_q8: { model: 'Xenova/mobileclip_s0', dtype: 'q8', kind: 'clip', mb: 12 },
-  s0_fp16: { model: 'Xenova/mobileclip_s0', dtype: 'fp16', kind: 'clip', mb: 23 },
+  s0_fp16: { model: 'Xenova/mobileclip_s0', dtype: 'fp16', kind: 'clip', mb: 23 }, // q8 vision of MobileCLIP-S0 is broken (7% vs 63% on a sample) - use fp16
   s1_q8: { model: 'Xenova/mobileclip_s1', dtype: 'q8', kind: 'clip', mb: 22 },
   dino_q8: { model: 'onnx-community/dinov2-small', dtype: 'q8', kind: 'dino', mb: 24 },
 };
