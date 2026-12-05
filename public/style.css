@@ -127,3 +127,4 @@ details { margin-top: 16px; } summary { cursor: pointer; font-weight: 600; }
 
 /* footer */
 .foot { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; color: var(--muted); font-size: 13px; padding-block: 36px calc(40px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--line); margin-top: 72px; }
+.tip { margin: 14px 0 0; font-size: 13.5px; color: var(--muted); max-width: 560px; }

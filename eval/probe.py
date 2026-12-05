@@ -60,7 +60,7 @@ names = list(SETS) + [a + '+' + b for a in SETS for b in SETS if a < b and 'dino
 for name in names:
     X = feats(name, train); best = None
     for target in ('4', '6'):
-        for C in (0.3, 1, 3, 10, 30):
+        for C in (1, 3, 10, 30, 100, 300):
             accs, conts = [], []
             for tr, va in skf.split(X, ytr6):
                 m = fit(X[tr], ytr6[tr], target, C); pred = binprob(m, X[va], target).argmax(1); a, c = metrics(pred, tobin[ytr6[va]]); accs.append(a); conts.append(c)
